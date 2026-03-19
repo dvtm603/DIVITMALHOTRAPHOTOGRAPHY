@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Divit Malhotra — Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--white:#f4f0eb;--black:#080808;--gold:#c8a84b;--mag:#e0177a;--mid:#0f0f0f;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Cormorant Garamond',serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 3rem;background:linear-gradient(to bottom,rgba(8,8,8,.97),transparent);}
+.logo{font-family:'Space Mono',monospace;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--white);text-decoration:none;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:.5;transition:opacity .3s,color .3s;}
+.nav-links a:hover{opacity:1;color:var(--gold);}
+.hero{position:relative;height:100vh;display:flex;align-items:flex-end;padding:5rem 3rem;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('images/general/hero.jpg') center/cover no-repeat;filter:grayscale(100%) contrast(1.08);animation:zoom 18s ease-out forwards;}
+@keyframes zoom{from{transform:scale(1.06);}to{transform:scale(1.0);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.97) 0%,rgba(8,8,8,.3) 55%,transparent 100%);}
+.hero-content{position:relative;z-index:2;animation:rise 1.4s .3s both ease-out;}
+@keyframes rise{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+.eyebrow{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+.hero-title{font-size:clamp(4.5rem,9vw,9rem);font-weight:300;line-height:.88;letter-spacing:-.03em;margin-bottom:1.8rem;}
+.hero-title em{font-style:italic;}
+.hero-sub{font-size:1.05rem;font-weight:300;opacity:.5;line-height:1.85;max-width:360px;}
+.sec-label{font-family:'Space Mono',monospace;font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem;}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(244,240,235,.07);}
+.sec-title{font-size:clamp(1.8rem,3vw,2.8rem);font-weight:300;letter-spacing:-.01em;}
+.sec-count{font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.2em;opacity:.3;}
+#work{padding:7rem 3rem 4rem;}
+.port-grid{display:flex;flex-direction:column;gap:.4rem;}
+.grid-row{display:flex;gap:.4rem;height:480px;}
+.grid-row.tall{height:560px;}
+.grid-row.short{height:340px;}
+.grid-row .p-item{flex:1;overflow:hidden;position:relative;background:#111;cursor:zoom-in;height:100%;}
+.grid-row .p-item img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:grayscale(100%) contrast(1.05);transition:transform .9s cubic-bezier(.25,.46,.45,.94),filter .5s;}
+.p-item:hover img{transform:scale(1.03);filter:grayscale(60%);}
+.p-cap{position:absolute;bottom:0;left:0;right:0;padding:2rem 1.2rem .9rem;background:linear-gradient(to top,rgba(8,8,8,.92),transparent);font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;opacity:0;transform:translateY(5px);transition:opacity .4s,transform .4s;pointer-events:none;}
+.p-item:hover .p-cap{opacity:1;transform:translateY(0);}
+.holi-teaser{margin:3rem 3rem 7rem;position:relative;min-height:520px;display:flex;align-items:flex-end;overflow:hidden;}
+.holi-bg{position:absolute;inset:0;background:url('images/holi/h1.jpg') center/cover no-repeat;transition:transform 8s ease;}
+.holi-teaser:hover .holi-bg{transform:scale(1.03);}
+.holi-overlay{position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,8,8,.92) 38%,rgba(8,8,8,.2) 100%);}
+.holi-content{position:relative;z-index:2;padding:3.5rem;max-width:540px;}
+.holi-content .sec-label{color:var(--mag);}
+.holi-content h2{font-size:clamp(2.5rem,5vw,4.5rem);font-weight:300;line-height:1;letter-spacing:-.02em;margin-bottom:1.2rem;}
+.holi-content h2 em{font-style:italic;color:var(--mag);}
+.holi-content p{font-size:1rem;font-weight:300;opacity:.65;line-height:1.8;margin-bottom:2.2rem;max-width:380px;}
+.btn-mag{display:inline-flex;align-items:center;gap:1rem;background:var(--mag);color:#fff;border:none;padding:.85rem 2rem;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,gap .3s;}
+.btn-mag::after{content:'→';font-size:.9rem;}
+.btn-mag:hover{background:#c00e68;gap:1.5rem;}
+#about{padding:7rem 3rem;display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;align-items:center;border-top:1px solid rgba(244,240,235,.05);}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:center top;display:block;filter:grayscale(100%) contrast(1.05);}
+.about-img-wrap::after{content:'';position:absolute;bottom:-1rem;right:-1rem;width:50%;height:50%;border:1px solid rgba(200,168,75,.18);pointer-events:none;z-index:-1;}
+.about-text h2{font-size:clamp(2rem,3.5vw,3.2rem);font-weight:300;line-height:1.08;margin-bottom:1.8rem;}
+.about-text h2 em{font-style:italic;color:var(--gold);}
+.about-text p{font-size:1.05rem;font-weight:300;opacity:.7;line-height:1.9;margin-bottom:1.1rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;}
+.tag{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.2em;text-transform:uppercase;padding:.32rem .8rem;border:1px solid rgba(200,168,75,.3);color:var(--gold);}
+#contact{padding:7rem 3rem;background:var(--mid);}
+.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:6rem;}
+.contact-left h2{font-size:clamp(2.5rem,4vw,4.2rem);font-weight:300;line-height:1;letter-spacing:-.02em;margin-bottom:1.5rem;}
+.contact-left h2 em{font-style:italic;color:var(--gold);}
+.contact-left p{font-size:1rem;font-weight:300;opacity:.55;line-height:1.8;margin-bottom:1.5rem;}
+.direct-mail{font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:var(--gold);opacity:.7;text-decoration:none;display:block;border-bottom:1px solid rgba(200,168,75,.25);padding-bottom:1rem;}
+.direct-mail:hover{opacity:1;}
+.contact-form{display:flex;flex-direction:column;gap:1.4rem;}
+.fg{display:flex;flex-direction:column;gap:.4rem;}
+.fg label{font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.28em;text-transform:uppercase;opacity:.38;}
+.fg input,.fg textarea{background:transparent;border:none;border-bottom:1px solid rgba(244,240,235,.13);padding:.75rem 0;color:var(--white);font-family:'Cormorant Garamond',serif;font-size:1.05rem;outline:none;transition:border-color .3s;}
+.fg input:focus,.fg textarea:focus{border-bottom-color:var(--gold);}
+.fg textarea{resize:none;height:100px;}
+.btn-send{display:inline-flex;align-items:center;justify-content:center;gap:.8rem;background:transparent;color:var(--white);border:1px solid rgba(244,240,235,.25);padding:.88rem 2rem;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:border-color .3s,color .3s;margin-top:.5rem;align-self:flex-start;min-width:180px;}
+.btn-send:hover:not(:disabled){border-color:var(--gold);color:var(--gold);}
+.btn-send:disabled{opacity:.6;cursor:default;}
+.spinner{width:16px;height:16px;border:1.5px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.btn-send.loading .spinner{display:block;}
+.btn-send.loading .btn-text{display:none;}
+.success-msg{display:none;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.15em;color:#4caf7d;padding:.8rem 0;}
+.success-msg.show{display:block;}
+footer{padding:1.8rem 3rem;border-top:1px solid rgba(244,240,235,.06);display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:.52rem;letter-spacing:.15em;opacity:.25;}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .95s ease,transform .95s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem;}
+  .hero{padding:2.5rem 1.5rem;}
+  #work,#about,#contact{padding:4rem 1.5rem;}
+  .holi-teaser{margin:2rem 1.5rem 5rem;min-height:380px;}
+  .holi-content{padding:2rem;}
+  .grid-row,.grid-row.tall,.grid-row.short{height:260px;flex-wrap:wrap;}
+  .grid-row .p-item{min-width:45%;}
+  #about{grid-template-columns:1fr;gap:3rem;}
+  .about-img-wrap::after{display:none;}
+  .contact-inner{grid-template-columns:1fr;gap:3rem;}
+  footer{flex-direction:column;gap:.4rem;padding:1.5rem;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="index.html">Divit Malhotra</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="holi.html">Holi Series</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">Documentary · Architecture · Culture · New Delhi</p>
+    <h1 class="hero-title">Divit<br/><em>Malhotra</em></h1>
+    <p class="hero-sub">Self-taught photographer from New Delhi. I find the extraordinary in the overlooked — light, silence, and the human form against stone.</p>
+  </div>
+</section>
+<section id="work">
+  <div class="sec-head reveal">
+    <div><p class="sec-label">Selected Work</p><h2 class="sec-title">Portfolio</h2></div>
+    <span class="sec-count">22 photographs</span>
+  </div>
+  <div class="port-grid">
+    <div class="grid-row"><div class="p-item reveal"><img src="images/general/g1.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Silhouette</div></div><div class="p-item reveal"><img src="images/general/g2.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Frame</div></div></div>
+    <div class="grid-row short"><div class="p-item reveal"><img src="images/general/g4.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Geometry</div></div></div>
+    <div class="grid-row tall"><div class="p-item reveal"><img src="images/general/g3.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Motion</div></div><div class="p-item reveal"><img src="images/general/g9.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Darkness</div></div><div class="p-item reveal" style="flex:1.5"><img src="images/general/g5.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Light</div></div></div>
+    <div class="grid-row short"><div class="p-item reveal"><img src="images/general/g11.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Study</div></div><div class="p-item reveal"><img src="images/general/g12.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Study II</div></div></div>
+    <div class="grid-row tall"><div class="p-item reveal" style="flex:0.75"><img src="images/general/g7.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Ceiling</div></div><div class="p-item reveal" style="flex:1.33"><img src="images/general/g6.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Dome</div></div></div>
+    <div class="grid-row short"><div class="p-item reveal"><img src="images/general/g8.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Interior</div></div></div>
+    <div class="grid-row"><div class="p-item reveal" style="flex:0.75"><img src="images/general/g10.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Archway</div></div><div class="p-item reveal" style="flex:1.33"><img src="images/general/g13.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Visitors</div></div></div>
+    <div class="grid-row short"><div class="p-item reveal"><img src="images/general/g14.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Storm</div></div></div>
+    <div class="grid-row short"><div class="p-item reveal"><img src="images/general/g15.jpg" alt=""/><div class="p-cap">Humayun's Tomb · Detail</div></div><div class="p-item reveal"><img src="images/general/g19.jpg" alt=""/><div class="p-cap">Vrindavan · Doorway</div></div></div>
+    <div class="grid-row tall"><div class="p-item reveal"><img src="images/general/g16.jpg" alt=""/><div class="p-cap">Vrindavan · Portrait</div></div><div class="p-item reveal"><img src="images/general/g17.jpg" alt=""/><div class="p-cap">Vrindavan · Street</div></div><div class="p-item reveal"><img src="images/general/g20.jpg" alt=""/><div class="p-cap">Vrindavan · Portrait I</div></div></div>
+    <div class="grid-row"><div class="p-item reveal" style="flex:1.4"><img src="images/general/g18.jpg" alt=""/><div class="p-cap">Vrindavan · Women</div></div><div class="p-item reveal" style="flex:0.75"><img src="images/general/g22.jpg" alt=""/><div class="p-cap">Vrindavan · Portrait III</div></div><div class="p-item reveal" style="flex:0.75"><img src="images/general/g23.jpg" alt=""/><div class="p-cap">Vrindavan · Doorway</div></div></div>
+  </div>
+</section>
+<div class="holi-teaser">
+  <div class="holi-bg"></div>
+  <div class="holi-overlay"></div>
+  <div class="holi-content reveal">
+    <p class="sec-label">Featured Series</p>
+    <h2>Holi —<br/><em>Into the<br/>Colour</em></h2>
+    <p>Inside the most sacred Holi celebrations in India. Powder, petals, portraits — and the chaos that lives between all three.</p>
+    <a class="btn-mag" href="holi.html">View Full Series</a>
+  </div>
+</div>
+<section id="about">
+  <div class="about-img-wrap reveal"><img src="images/about/divit.jpg" alt="Divit Malhotra"/></div>
+  <div class="about-text reveal">
+    <p class="sec-label">About</p>
+    <h2>I shoot what<br/><em>moves me.</em></h2>
+    <p>I'm Divit Malhotra — a self-taught photographer born and based in New Delhi, a few years into a practice that started with curiosity and became something I can't put down.</p>
+    <p>My work lives in the streets, temples, and festivals of India. I'm drawn to the unguarded moment — the face in the crowd, the body against stone, the light that arrives without warning. I document culture, chase geometry, and find the frame inside the chaos.</p>
+    <p>I don't stage. I walk, I wait, I get close. Everything you see here was found, not made.</p>
+    <div class="tags"><span class="tag">Documentary</span><span class="tag">Architecture</span><span class="tag">Street</span><span class="tag">Festival</span><span class="tag">Portraiture</span><span class="tag">New Delhi</span></div>
+  </div>
+</section>
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <p class="sec-label">Get in Touch</p>
+      <h2>Let's work<br/><em>together.</em></h2>
+      <p>Commissions, collaborations, editorial work, print enquiries — or just want to talk photography. I'm always open.</p>
+      <a class="direct-mail" href="mailto:malhotradivit11@gmail.com">malhotradivit11@gmail.com</a>
+    </div>
+    <form class="contact-form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleSubmit(event)">
+      <input type="hidden" name="form-name" value="contact"/>
+      <p style="display:none"><input name="bot-field"/></p>
+      <div class="fg"><label>Name</label><input type="text" name="name" placeholder="Your name" required/></div>
+      <div class="fg"><label>Email</label><input type="email" name="email" placeholder="your@email.com" required/></div>
+      <div class="fg"><label>Message</label><textarea name="message" placeholder="Tell me about your project…" required></textarea></div>
+      <button class="btn-send" type="submit"><span class="btn-text">Send Message →</span><span class="spinner"></span></button>
+      <div class="success-msg" id="success-msg">✓ &nbsp; Message sent — I'll be in touch soon.</div>
+    </form>
+  </div>
+</section>
+<footer><span>© 2026 Divit Malhotra</span><span>New Delhi, India</span></footer>
+<script src="lightbox.js"></script>
+<script>
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.05});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.btn-send');
+  btn.classList.add('loading');btn.disabled=true;
+  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(e.target)).toString()})
+  .then(()=>{btn.style.display='none';document.getElementById('success-msg').classList.add('show');})
+  .catch(()=>{btn.classList.remove('loading');btn.disabled=false;});
+}
+const gImgs=document.querySelectorAll('.p-item img');
+const gFull=['images/full/g1.jpg','images/full/g2.jpg','images/full/g4.jpg','images/full/g3.jpg','images/full/g9.jpg','images/full/g5.jpg','images/full/g11.jpg','images/full/g12.jpg','images/full/g7.jpg','images/full/g6.jpg','images/full/g8.jpg','images/full/g10.jpg','images/full/g13.jpg','images/full/g14.jpg','images/full/g15.jpg','images/full/g19.jpg','images/full/g16.jpg','images/full/g17.jpg','images/full/g20.jpg','images/full/g18.jpg','images/full/g22.jpg','images/full/g23.jpg'];
+LB.register(Array.from(gImgs),gFull);
+</script>
+</body>
+</html>
